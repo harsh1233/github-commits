@@ -1,27 +1,27 @@
 # GitHub Commits Weekly Report (Laravel)
 
-This project is a small Laravel application created as part of a technical interview assignment.
+This is a small Laravel application built as part of a technical interview task.
 
-The application fetches commit data from the GitHub REST API for a given public repository and returns the commits grouped by calendar week in JSON format.
+The app fetches commits from the GitHub REST API for a public repository and returns them grouped by calendar week in JSON format.
 
-The main goal of this task was to build a clean and working solution within the given 2-hour time limit.
+The main focus was to deliver a clean and working solution within the given 2-hour time limit.
 
-The application exposes a single endpoint in the following format:
+## Endpoint
 
 GET /{user}/{repository}
 
-Example request:
-
+Example:
 curl "http://localhost:8000/facebook/react?since=2024-01-01&until=2024-02-01"
 
-The endpoint accepts two optional query parameters:
-- since: start date (ISO format). Defaults to 4 weeks ago if not provided.
-- until: end date (ISO format). Defaults to today if not provided.
+The endpoint supports two optional query parameters:
+- since (start date, ISO format – defaults to 4 weeks ago)
+- until (end date, ISO format – defaults to today)
 
-The response is returned as JSON and grouped by calendar week. Each entry contains the week number, the total number of commits in that week, and the list of commit objects returned by the GitHub API.
+## Response
 
-Example response structure:
+The response is a JSON array grouped by week, where each item contains the week number, total commit count, and the list of commit objects returned by GitHub.
 
+Example:
 [
   {
     "week": 5,
@@ -30,31 +30,32 @@ Example response structure:
   }
 ]
 
-Commit counts depend on real GitHub data and may vary based on repository activity and selected date range.
+Commit counts depend on real GitHub data and may vary based on repository activity and date range.
 
-Implementation details:
-- Laravel is used as the framework
-- GitHub API calls are handled using Laravel’s HTTP client
-- API logic is separated into a service class to keep the controller clean and testable
-- Carbon is used for date handling and calendar week calculation
-- Basic error handling is included for invalid repositories
+## Notes
 
-Testing:
-A feature test is included to verify the endpoint response, JSON structure, support for query parameters, and error handling.
+- Built using Laravel
+- GitHub API access is handled using Laravel’s HTTP client
+- API logic is kept in a service class to keep the controller simple
+- Carbon is used for date handling and week calculation
+- A basic feature test is included to validate the endpoint
 
 Tests can be run using:
 php artisan test
 
-Running the project locally:
-composer install
-php artisan serve
+## Running locally
 
-The application will be available at:
+composer install  
+php artisan serve  
+
+App will be available at:
 http://127.0.0.1:8000
 
-Due to the 2-hour time constraint, the following improvements were intentionally not implemented:
-- Pagination handling for repositories with large commit histories
-- GitHub API rate-limit handling and retries
-- Caching (e.g., Redis) to reduce repeated API calls
+## Possible Improvements
 
-These improvements can be added easily if the scope of the project is extended.
+Due to the 2-hour time constraint, the following were not implemented:
+- Pagination for large commit histories
+- GitHub API rate-limit handling
+- Caching (e.g. Redis)
+
+These can be added if the scope is extended.
